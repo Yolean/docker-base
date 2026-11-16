@@ -369,24 +369,6 @@ jobs:
       continue-on-error: false
       timeout-minutes: 45
     -
-      name: Build and push runtime-deno latest
-      uses: docker/build-push-action@bcafcacb16a39f128d818304e6c9c0c18556b85f # v7.1.0
-      env:
-        SOURCE_DATE_EPOCH: 0
-        BUILDKIT_PROGRESS: plain
-        DOCKER_BUILDKIT: 1
-      with:
-        context: runtime-deno
-        tags: |
-          ${{ env.FLOATING == 'true' && 'ghcr.io/yolean/runtime-deno:latest' || '' }}
-          ghcr.io/yolean/runtime-deno:${{ github.sha }}
-        platforms: linux/amd64,linux/arm64/v8
-        push: true
-        cache-from: type=registry,ref=ghcr.io/yolean/runtime-deno:_buildcache
-        cache-to: ${{ env.FLOATING == 'true' && 'type=registry,ref=ghcr.io/yolean/runtime-deno:_buildcache,mode=max' || '' }}
-      continue-on-error: false
-      timeout-minutes: 45
-    -
       name: Build and push homedir root
       uses: docker/build-push-action@bcafcacb16a39f128d818304e6c9c0c18556b85f # v7.1.0
       env:
@@ -819,47 +801,6 @@ jobs:
         cache-to: ${{ env.FLOATING == 'true' && 'type=registry,ref=ghcr.io/yolean/runtime-quarkus-ubuntu:_buildcache,mode=max' || '' }}
         build-contexts: |
           yolean/runtime-quarkus-ubuntu:root=docker-image://ghcr.io/yolean/runtime-quarkus-ubuntu:${{ github.sha }}-root
-      continue-on-error: false
-      timeout-minutes: 45
-    -
-      name: Build and push runtime-quarkus-deno root
-      uses: docker/build-push-action@bcafcacb16a39f128d818304e6c9c0c18556b85f # v7.1.0
-      env:
-        SOURCE_DATE_EPOCH: 0
-        BUILDKIT_PROGRESS: plain
-        DOCKER_BUILDKIT: 1
-      with:
-        context: runtime-quarkus-deno
-        tags: |
-          ${{ env.FLOATING == 'true' && 'ghcr.io/yolean/runtime-quarkus-deno:root' || '' }}
-          ghcr.io/yolean/runtime-quarkus-deno:${{ github.sha }}-root
-        platforms: linux/amd64,linux/arm64/v8
-        push: true
-        cache-from: type=registry,ref=ghcr.io/yolean/runtime-quarkus-deno:_buildcache-root
-        cache-to: ${{ env.FLOATING == 'true' && 'type=registry,ref=ghcr.io/yolean/runtime-quarkus-deno:_buildcache-root,mode=max' || '' }}
-        build-contexts: |
-          yolean/runtime-deno=docker-image://ghcr.io/yolean/runtime-deno:${{ github.sha }}
-          yolean/runtime-quarkus-ubuntu=docker-image://ghcr.io/yolean/runtime-quarkus-ubuntu:${{ github.sha }}
-      continue-on-error: false
-      timeout-minutes: 45
-    -
-      name: Build and push runtime-quarkus-deno latest
-      uses: docker/build-push-action@bcafcacb16a39f128d818304e6c9c0c18556b85f # v7.1.0
-      env:
-        SOURCE_DATE_EPOCH: 0
-        BUILDKIT_PROGRESS: plain
-        DOCKER_BUILDKIT: 1
-      with:
-        context: to-nonroot/runtime-quarkus-deno
-        tags: |
-          ${{ env.FLOATING == 'true' && 'ghcr.io/yolean/runtime-quarkus-deno:latest' || '' }}
-          ghcr.io/yolean/runtime-quarkus-deno:${{ github.sha }}
-        platforms: linux/amd64,linux/arm64/v8
-        push: true
-        cache-from: type=registry,ref=ghcr.io/yolean/runtime-quarkus-deno:_buildcache
-        cache-to: ${{ env.FLOATING == 'true' && 'type=registry,ref=ghcr.io/yolean/runtime-quarkus-deno:_buildcache,mode=max' || '' }}
-        build-contexts: |
-          yolean/runtime-quarkus-deno:root=docker-image://ghcr.io/yolean/runtime-quarkus-deno:${{ github.sha }}-root
       continue-on-error: false
       timeout-minutes: 45
     -

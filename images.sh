@@ -18,7 +18,6 @@ node-distroless
 headless-chrome
 git-http-readonly
 runtime-quarkus
-runtime-deno
 "
 
 MULTIARCH_TONONROOT="
@@ -33,17 +32,11 @@ node-kafka-watch
 node-gcloud
 node-vitest
 runtime-quarkus-ubuntu
-runtime-quarkus-deno
 runtime-quarkus-ubuntu-jre
 runtime-quarkus-dev
 toil-storage
 curl-yq
 duckdb
-"
-
-DEPRECATED="
-runtime-quarkus-deno
-runtime-deno
 "
 
 # Images that are only buildable on amd64
