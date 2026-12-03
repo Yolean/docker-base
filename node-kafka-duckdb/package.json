@@ -1,6 +1,6 @@
 {
   "private": true,
   "dependencies": {
-    "@duckdb/node-bindings": "2.0.0-r.1"
+    "@duckdb/node-bindings": "2.0.1-r.1"
   }
 }
