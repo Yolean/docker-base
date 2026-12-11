@@ -1,6 +1,6 @@
 FROM --platform=$TARGETPLATFORM yolean/node-kafka:root
 
-ENV KAFKA_CACHE_VERSION=Yolean/kafka-cache#4db623eee2faf25f5bfcd4f578822234f2b14aae
+ENV KAFKA_CACHE_VERSION=YoleanAgents/kafka-cache#f6d1d8f528d32deccf6c5d529a043473678ec9a6
 
 RUN set -ex; \
   su node -c "npm install -g --only=prod --ignore-scripts kafka-cache@${KAFKA_CACHE_VERSION}"; \
