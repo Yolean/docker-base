@@ -1,4 +1,4 @@
-FROM --platform=$TARGETPLATFORM golang:1.27.3-trixie@sha256:2336eda24930976591abea806d9b7d99eeae38238f19755c5deec02facdc1594 as golang
+FROM --platform=$TARGETPLATFORM golang:1.27.5-trixie@sha256:0927a69e8e51ee2a7c8a9eebd81faf0dc9b363f3192a7e84f8c9b41635565f3c as golang
 
 FROM --platform=$TARGETPLATFORM yolean/builder-base-gcc
 
