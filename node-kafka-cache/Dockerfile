@@ -1,8 +1,11 @@
 FROM --platform=$TARGETPLATFORM yolean/node-kafka:root
 
-ENV KAFKA_CACHE_VERSION=Yolean/kafka-cache#4db623eee2faf25f5bfcd4f578822234f2b14aae
+# Must be re-pinned to the release commit on Yolean/kafka-cache before merge:
+# YoleanAgents/kafka-cache is a private working copy that CI can't fetch
+ENV KAFKA_CACHE_VERSION=YoleanAgents/kafka-cache#2b03c20d01c7ede629988a05b29b22fa54409772
 
-RUN set -ex; \
+RUN --mount=type=bind,source=verify.js,target=/tmp/verify-kafka-cache.js \
+  set -ex; \
   su node -c "npm install -g --only=prod --ignore-scripts kafka-cache@${KAFKA_CACHE_VERSION}"; \
   \
-  node -e "console.log(require('kafka-cache'))";
+  node /tmp/verify-kafka-cache.js;
