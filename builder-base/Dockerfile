@@ -1,4 +1,4 @@
-FROM --platform=$TARGETPLATFORM ghcr.io/yolean/ystack-runner:8a571c60ccb56056a737c6f88de8681972b2553b@sha256:cb973ab69f5bbab0e852a19d9be8690e2f8a22414fedd0e3e7c4ae09acf8ac99 \
+FROM --platform=$TARGETPLATFORM ghcr.io/yolean/ystack-runner:5e42fd12e89589bd5faa93ab9639755ff311885b@sha256:6cc577419348f89ded3b50a354b485809d2ec633a618e7213cbd9f192fe2ea7f \
   as base
 
 FROM base as nonroot
