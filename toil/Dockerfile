@@ -5,7 +5,7 @@ FROM --platform=$TARGETPLATFORM liftm/kafkacat:1.7.0@sha256:8658c1fa53632764bfcc
 # images above do not support arm64
 
 ARG TARGETARCH
-FROM --platform=$TARGETPLATFORM grafana/logcli:2.9.1-$TARGETARCH as logcli
+FROM --platform=$TARGETPLATFORM grafana/logcli:3.7.11-$TARGETARCH as logcli
 
 FROM --platform=$TARGETPLATFORM ghcr.io/yolean/mc:RELEASE.2025-07-16T15-35-03Z@sha256:d5bccfe71e95a34b25d626d86621930342553657e8776833b65ae0bc63cf4928 as mc
 
