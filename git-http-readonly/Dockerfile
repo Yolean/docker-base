@@ -1,4 +1,4 @@
-FROM --platform=$TARGETPLATFORM httpd:2.4.68-trixie@sha256:475e575ff56adfcc4945aeb3583dc743cb75442576bcc984cdcc32854122f297
+FROM --platform=$TARGETPLATFORM httpd:2.4.72-trixie@sha256:9cf7522cf82993ba13c53f0a81ff3b4fff5ae2a7e50daaa95421fbf13f8ec82f
 
 RUN set -ex; \
   export DEBIAN_FRONTEND=noninteractive; \
